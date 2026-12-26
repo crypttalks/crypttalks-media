@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf-8><style>*{box-sizing:border-box;margin:0}body{overflow:hidden;background:var(--bg);color:var(--fg);font-family:'DM Sans','Noto Sans Sinhala','Noto Sans Tamil','Noto Sans Devanagari','Noto Color Emoji'}
+.d{position:absolute;background:var(--ac);opacity:.2}.circles .d{border-radius:50%}.bars .d{border-radius:40px;transform:rotate(-24deg)}
+.s{position:absolute;inset:0;padding:100px 38px 170px;display:flex;flex-direction:column;justify-content:center}body.photo .s{padding:44px 38px}
+.e{font-size:92px;line-height:1.1;margin-bottom:18px}h1{font-size:60px;line-height:1.12;font-weight:800;letter-spacing:-1px;overflow-wrap:break-word}h1 b{color:var(--ac)}p{font-size:31px;line-height:1.35;margin-top:22px;font-weight:500}
+.cta{background:var(--ac);color:var(--cx);border-radius:99px;padding:20px;font-weight:800;font-size:32px;text-align:center;margin-top:34px}</style><div id=w></div>
+<script>const e=x=>1-(1-x)**3,c=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)))
+window.setup=k=>{for(let[n,v]of Object.entries(k.css))document.body.style.setProperty('--'+n,v);document.body.className=(k.shape||'circles')+(k.photo?' photo':'');document.body.style.textAlign=k.align||'left'
+w.innerHTML='<div class=d style="width:500px;height:500px;right:-230px;top:-150px"></div><div class=d style="width:360px;height:360px;left:-180px;bottom:-60px"></div>'+k.slides.map(s=>`<div class=s>${s.e?`<div class=e>${s.e}</div>`:''}<h1>${s.h}</h1>${s.p?`<p>${s.p}</p>`:''}${s.cta?'<div class=cta>crypttalks.com/ai</div>':''}</div>`).join('');window.S=[...document.querySelectorAll('.s')];let t=0;window.T=k.slides.map(s=>{let a=t;t+=s.d||2.6;return a}).concat(t)
+return S.map(x=>x.scrollHeight>x.clientHeight+1||[...x.children].some(q=>q.scrollWidth>q.clientWidth+1))}
+window.seek=t=>S.forEach((s,i)=>{let I=i?e(c(t,T[i]-.05,T[i]+.35)):1,O=i<S.length-1?e(c(t,T[i+1]-.05,T[i+1]+.35)):0;s.style.visibility=I>0&&O<1?'visible':'hidden';s.style.transform=`translateX(${((1-I)-O)*560}px) scale(${1+.01*(t-T[i])})`})</script>
